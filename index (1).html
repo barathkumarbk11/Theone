@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tharun Kumar M — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Poppins:wght@300;400;500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#6f1d1b;
+    --maroon-dark:#3d0f0d;
+    --mustard:#e8a93b;
+    --cream:#f3e6c8;
+    --teal:#12302c;
+    --orange:#d9541f;
+    --paper:#ecdcb0;
+    --ink:#1c1410;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+  }
+
+  /* film grain / halftone texture overlay */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:999;
+    opacity:.06;
+    background-image:radial-gradient(circle, #000 1px, transparent 1px);
+    background-size:3px 3px;
+    mix-blend-mode:multiply;
+  }
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:998;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.035) 0px, rgba(0,0,0,.035) 1px, transparent 1px, transparent 3px);
+    opacity:.5;
+  }
+
+  h1,h2,h3{font-family:'Anton',sans-serif; letter-spacing:1px;}
+
+  .filmstrip{
+    height:22px;
+    width:100%;
+    background:
+      repeating-linear-gradient(90deg, var(--ink) 0 14px, transparent 14px 28px) center/28px 100%,
+      #000;
+    background-color:#000;
+    position:relative;
+    z-index:2;
+  }
+  .filmstrip::before, .filmstrip::after{
+    content:"";
+    position:absolute;
+    top:0; bottom:0;
+    width:100%;
+    background:repeating-linear-gradient(90deg, transparent 0 6px, #000 6px 8px);
+  }
+
+  /* ===== HERO / TITLE CARD ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at center, rgba(232,169,59,.35) 0%, rgba(111,29,27,0) 60%),
+      linear-gradient(180deg, var(--maroon-dark) 0%, var(--maroon) 55%, var(--teal) 100%);
+    padding:60px 20px 40px;
+    overflow:hidden;
+  }
+
+  .sunburst{
+    position:absolute;
+    top:50%; left:50%;
+    width:1400px; height:1400px;
+    transform:translate(-50%,-50%);
+    background:repeating-conic-gradient(var(--mustard) 0deg 4deg, transparent 4deg 12deg);
+    opacity:.16;
+    animation:spin 90s linear infinite;
+    z-index:0;
+  }
+  @keyframes spin{ to{ transform:translate(-50%,-50%) rotate(360deg); } }
+
+  .presents{
+    font-family:'Teko',sans-serif;
+    font-size:20px;
+    letter-spacing:8px;
+    color:var(--mustard);
+    text-transform:uppercase;
+    z-index:2;
+    margin-bottom:10px;
+  }
+
+  .hero-figure{
+    z-index:2;
+    width:260px;
+    filter:drop-shadow(0 20px 40px rgba(0,0,0,.5));
+    margin-bottom:-10px;
+  }
+
+  .title-name{
+    z-index:2;
+    font-size:clamp(48px, 11vw, 120px);
+    color:var(--cream);
+    -webkit-text-stroke:2px var(--ink);
+    text-shadow:6px 6px 0 var(--orange), 10px 10px 0 rgba(0,0,0,.35);
+    line-height:0.95;
+    margin-top:6px;
+  }
+
+  .subtitle-badge{
+    z-index:2;
+    margin-top:22px;
+    background:var(--mustard);
+    color:var(--maroon-dark);
+    font-family:'Teko', sans-serif;
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:3px;
+    padding:8px 26px;
+    transform:rotate(-2deg);
+    border:3px solid var(--ink);
+    box-shadow:6px 6px 0 rgba(0,0,0,.4);
+  }
+
+  .tagline{
+    z-index:2;
+    max-width:640px;
+    margin-top:26px;
+    color:var(--cream);
+    font-size:15px;
+    line-height:1.7;
+    font-weight:300;
+    opacity:.92;
+  }
+
+  .credits-line{
+    z-index:2;
+    margin-top:34px;
+    font-family:'Teko', sans-serif;
+    font-size:16px;
+    letter-spacing:4px;
+    color:var(--mustard);
+    text-transform:uppercase;
+    opacity:.85;
+  }
+
+  .scroll-hint{
+    z-index:2;
+    margin-top:40px;
+    font-size:12px;
+    letter-spacing:3px;
+    color:var(--cream);
+    opacity:.6;
+    animation:bob 2s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(8px);} }
+
+  /* ===== SECTION SHELL ===== */
+  section{
+    position:relative;
+    padding:80px 20px;
+    max-width:980px;
+    margin:0 auto;
+  }
+  .eyebrow{
+    font-family:'Teko',sans-serif;
+    font-size:18px;
+    letter-spacing:6px;
+    color:var(--orange);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .section-title{
+    font-size:clamp(30px,5vw,52px);
+    color:var(--maroon-dark);
+    margin-bottom:36px;
+    position:relative;
+    display:inline-block;
+  }
+  .section-title::after{
+    content:"";
+    display:block;
+    height:5px;
+    width:70px;
+    background:var(--orange);
+    margin-top:10px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about-wrap{
+    display:flex;
+    gap:40px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+  .poster-card{
+    background:var(--maroon);
+    color:var(--cream);
+    padding:26px 22px;
+    border:3px solid var(--ink);
+    box-shadow:8px 8px 0 var(--mustard);
+    flex:1;
+    min-width:260px;
+    font-size:15px;
+    line-height:1.8;
+    font-weight:300;
+  }
+  .info-card{
+    flex:1;
+    min-width:220px;
+    background:var(--cream);
+    border:3px dashed var(--maroon);
+    padding:22px;
+  }
+  .ticket-row{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px dotted rgba(0,0,0,.25);
+    padding:10px 0;
+    font-size:14px;
+  }
+  .ticket-row span:first-child{
+    font-family:'Teko',sans-serif;
+    letter-spacing:2px;
+    color:var(--maroon);
+    font-weight:700;
+    text-transform:uppercase;
+  }
+
+  /* ===== SKILLS ===== */
+  .reel-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:24px;
+  }
+  .reel-card{
+    background:var(--teal);
+    color:var(--cream);
+    padding:24px 22px;
+    border-radius:6px;
+    position:relative;
+    border:2px solid var(--mustard);
+  }
+  .reel-card::before{
+    content:"";
+    position:absolute;
+    top:-10px; left:20px;
+    width:20px; height:20px;
+    background:var(--mustard);
+    border-radius:50%;
+    border:2px solid var(--ink);
+  }
+  .reel-card h3{
+    font-family:'Teko',sans-serif;
+    font-size:24px;
+    letter-spacing:2px;
+    color:var(--mustard);
+    margin-bottom:12px;
+    text-transform:uppercase;
+  }
+  .reel-card ul{
+    list-style:none;
+    font-size:14px;
+    line-height:1.8;
+    font-weight:300;
+  }
+  .reel-card li::before{
+    content:"▸ ";
+    color:var(--orange);
+  }
+
+  /* ===== EDUCATION ===== */
+  .edu-card{
+    background:var(--cream);
+    border-left:6px solid var(--orange);
+    padding:24px 26px;
+    box-shadow:4px 4px 0 rgba(0,0,0,.08);
+  }
+  .edu-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  .edu-head h3{
+    font-family:'Teko',sans-serif;
+    font-size:26px;
+    letter-spacing:1px;
+    color:var(--maroon-dark);
+  }
+  .edu-year{
+    font-family:'Teko',sans-serif;
+    font-size:18px;
+    background:var(--maroon);
+    color:var(--cream);
+    padding:3px 14px;
+    letter-spacing:2px;
+  }
+  .edu-school{
+    font-style:italic;
+    color:#5a4632;
+    margin-bottom:14px;
+    font-size:14px;
+  }
+  .edu-card ul{
+    margin-left:18px;
+    font-size:14px;
+    line-height:1.8;
+    color:var(--ink);
+  }
+
+  /* ===== COMPETENCIES ===== */
+  .comp-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+  }
+  .comp-item{
+    background:var(--mustard);
+    color:var(--ink);
+    padding:18px 18px;
+    font-size:14px;
+    font-weight:500;
+    line-height:1.6;
+    border:2px solid var(--ink);
+    transform:rotate(-.6deg);
+  }
+  .comp-item:nth-child(even){ transform:rotate(.6deg); }
+
+  /* ===== LANGUAGES ===== */
+  .lang-row{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .lang-badge{
+    font-family:'Teko',sans-serif;
+    font-size:22px;
+    letter-spacing:3px;
+    background:var(--maroon);
+    color:var(--cream);
+    padding:10px 26px;
+    border:2px solid var(--mustard);
+    text-transform:uppercase;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-section{
+    background:linear-gradient(180deg, var(--teal) 0%, var(--maroon-dark) 100%);
+    color:var(--cream);
+    text-align:center;
+    padding:90px 20px;
+  }
+  .contact-section .eyebrow{ color:var(--mustard); }
+  .contact-section .section-title{
+    color:var(--cream);
+    -webkit-text-stroke:1px var(--ink);
+  }
+  .contact-section .section-title::after{ background:var(--mustard); margin-left:auto; margin-right:auto; }
+  .contact-links{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-top:20px;
+  }
+  .contact-links a{
+    color:var(--ink);
+    background:var(--mustard);
+    text-decoration:none;
+    font-family:'Teko',sans-serif;
+    font-size:18px;
+    letter-spacing:2px;
+    padding:12px 24px;
+    border:2px solid var(--ink);
+    transition:transform .2s ease;
+    display:inline-block;
+  }
+  .contact-links a:hover{ transform:translateY(-4px); }
+
+  footer{
+    background:#000;
+    color:var(--mustard);
+    text-align:center;
+    padding:18px;
+    font-family:'Teko',sans-serif;
+    letter-spacing:2px;
+    font-size:13px;
+  }
+
+  @media(max-width:600px){
+    .title-name{ letter-spacing:0; }
+    .about-wrap{ flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="filmstrip"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="sunburst"></div>
+  <div class="presents">A One-Man Production</div>
+
+  <svg class="hero-figure" viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="100" cy="250" rx="70" ry="10" fill="#000" opacity="0.35"/>
+    <path d="M100 20 C120 20 132 36 132 58 C132 78 122 90 108 96 L108 110 C140 118 158 140 162 175 L165 240 L138 240 L132 185 L128 240 L72 240 L68 185 L62 240 L35 240 L38 175 C42 140 60 118 92 110 L92 96 C78 90 68 78 68 58 C68 36 80 20 100 20 Z" fill="#160b08"/>
+    <path d="M100 20 C120 20 132 36 132 58 C132 78 122 90 108 96 L108 110 C140 118 158 140 162 175 L165 240 L138 240 L132 185 L128 240 L72 240 L68 185 L62 240 L35 240 L38 175 C42 140 60 118 92 110 L92 96 C78 90 68 78 68 58 C68 36 80 20 100 20 Z" fill="url(#g1)" opacity="0.55"/>
+    <path d="M92 96 C96 100 104 100 108 96 L108 110 C104 114 96 114 92 110 Z" fill="#0c0603"/>
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e8a93b"/>
+        <stop offset="1" stop-color="#6f1d1b"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <h1 class="title-name">THARUN<br>KUMAR&nbsp;M</h1>
+
+  <div class="subtitle-badge">Production Agent</div>
+
+  <p class="tagline">Resourceful B.Com graduate with a solid background in accounting principles and business operations — proficient in Tally Prime and MS Office, with a specialised ability to leverage AI productivity tools for process automation and efficiency.</p>
+
+  <div class="credits-line">Kanchipuram &nbsp;•&nbsp; Now Screening Everywhere</div>
+
+  <div class="scroll-hint">▼ SCROLL FOR NEXT REEL ▼</div>
+</section>
+
+<div class="filmstrip"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="eyebrow">Opening Scene</div>
+  <h2 class="section-title">The Story So Far</h2>
+  <div class="about-wrap">
+    <div class="poster-card">
+      Committed to operational excellence and continuous learning, Tharun brings hands-on business management
+      and hardware troubleshooting experience to every role. A proven technical aptitude, paired with sharp
+      financial instincts, makes him ready for the lead in any Production Agent story.
+    </div>
+    <div class="info-card">
+      <div class="ticket-row"><span>Location</span><span>Kanchipuram</span></div>
+      <div class="ticket-row"><span>Phone</span><span>90428 11865</span></div>
+      <div class="ticket-row"><span>Email</span><span style="word-break:break-all;">tharunkumarmadhan@gmail.com</span></div>
+      <div class="ticket-row" style="border-bottom:none;"><span>Languages</span><span>Tamil, English</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="filmstrip"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="eyebrow">Star Cast &amp; Crew</div>
+  <h2 class="section-title">Technical Skills</h2>
+  <div class="reel-grid">
+    <div class="reel-card">
+      <h3>Accounting Software</h3>
+      <ul>
+        <li>Tally Prime (ERP)</li>
+        <li>Ledger Management</li>
+        <li>Vouchers</li>
+        <li>Financial Reporting</li>
+      </ul>
+    </div>
+    <div class="reel-card">
+      <h3>AI &amp; Automation</h3>
+      <ul>
+        <li>Advanced Prompt Engineering</li>
+        <li>ChatGPT &amp; Gemini</li>
+        <li>AI-driven Data Analysis</li>
+        <li>AI Image / Content Generation</li>
+      </ul>
+    </div>
+    <div class="reel-card">
+      <h3>Productivity</h3>
+      <ul>
+        <li>MS Excel (Formulas, Pivot Tables)</li>
+        <li>MS Word &amp; PowerPoint</li>
+        <li>VS Code</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="filmstrip"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="eyebrow">Origin Story</div>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-card">
+    <div class="edu-head">
+      <h3>Bachelor of Commerce (B.Com)</h3>
+      <span class="edu-year">2023 – 2026</span>
+    </div>
+    <div class="edu-school">Sri Sankara Arts and Science College (Autonomous), Enathur, Kanchipuram – 631561</div>
+    <ul>
+      <li>Core Subjects: Cost Accounting, Management Accounting, Entrepreneurship, Business Law</li>
+      <li>Developed expertise in Job Costing, Contract Costing, and Material Price Variance analysis</li>
+    </ul>
+  </div>
+</section>
+
+<div class="filmstrip"></div>
+
+<!-- COMPETENCIES -->
+<section id="competencies">
+  <div class="eyebrow">Signature Moves</div>
+  <h2 class="section-title">Core Competencies</h2>
+  <div class="comp-grid">
+    <div class="comp-item">Efficient data entry and records management with high accuracy</div>
+    <div class="comp-item">Strong analytical skills applied to financial and operational problems</div>
+    <div class="comp-item">Ability to quickly adapt to new software environments and production workflows</div>
+    <div class="comp-item">Excellent time management and organizational abilities</div>
+  </div>
+</section>
+
+<div class="filmstrip"></div>
+
+<!-- LANGUAGES -->
+<section id="languages">
+  <div class="eyebrow">Dubbed In</div>
+  <h2 class="section-title">Languages</h2>
+  <div class="lang-row">
+    <span class="lang-badge">Tamil</span>
+    <span class="lang-badge">English</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="eyebrow">The Final Act</div>
+  <h2 class="section-title">Let's Work Together</h2>
+  <p style="max-width:520px;margin:0 auto;font-weight:300;font-size:15px;opacity:.9;">
+    Ready to bring the same precision and hustle to your team's next production. Reach out below.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:tharunkumarmadhan@gmail.com">Email Me</a>
+    <a href="tel:9042811865">Call Me</a>
+  </div>
+</section>
+
+<footer>© 2026 THARUN KUMAR M — ALL RIGHTS RESERVED — A KANCHIPURAM PRODUCTION</footer>
+
+</body>
+</html>
